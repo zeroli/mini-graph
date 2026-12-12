@@ -75,9 +75,10 @@ struct dijkstra_bfs_visitor {
     else vis.edge_not_relaxed(e, g);
   }
   // 目标为灰：已在堆中，若找到更短路径则 decrease-key。
+  // 正在被检查的顶点 u 自身也是灰色但已出堆（自环 u->u），此时不能松弛。
   template <class E, class G>
   void gray_target(E e, G& g) {
-    if (relax_target(e, g, w, p, d, combine, compare)) {
+    if (Q.contains(target(e, g)) && relax_target(e, g, w, p, d, combine, compare)) {
       Q.update(target(e, g));
       vis.edge_relaxed(e, g);
     } else {
